@@ -287,6 +287,20 @@ function installSettingsControls(){
  const library=groups[groups.length-1];
  if(library&&!$("#clearRecent")){const row=document.createElement("div");row.className="setting-row";row.innerHTML='<div><strong>Recently played</strong><small>Clear your play history.</small></div><button class="subtle-btn" id="clearRecent">Clear history</button>';library.append(row);}
  $("#clearRecent")?.addEventListener("click",()=>{state.recent=[];persist();render();toast("Play history cleared");});
+ $("#aboutBlankCloak")?.addEventListener("click",()=>{
+  const win=window.open("about:blank","_blank");
+  if(!win){toast("Allow pop-ups to use about:blank Cloak");return;}
+  win.document.title="BFC Games";
+  win.document.body.style.margin="0";
+  win.document.body.style.height="100vh";
+  win.document.body.style.overflow="hidden";
+  const frame=win.document.createElement("iframe");
+  frame.title="BFC Games";
+  frame.src="https://bfc-games.github.io";
+  frame.style.cssText="display:block;border:0;width:100%;height:100%;margin:0";
+  win.document.body.appendChild(frame);
+  toast("about:blank Cloak opened");
+ });
 }
 function init(){
  /* Create category buttons before first render. */
