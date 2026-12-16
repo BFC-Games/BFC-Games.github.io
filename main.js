@@ -6,14 +6,12 @@ const GAMES = [
  {name:"Escape Road",category:"Racing",emoji:"🚔",desc:"Keep driving and escape the chase.",url:"https://bfc-games.github.io/Escaperoad/",tag:"Fast paced",cover:"linear-gradient(135deg,#34435c,#171a2b)"},
  {name:"Drive Mad",category:"Racing",emoji:"🚙",desc:"Balance your ride across wild obstacle courses.",url:"https://bfc-games.github.io/drive-mad/",tag:"Physics",cover:"linear-gradient(135deg,#4c3a24,#1c1a20)"},
  {name:"Thorns and Balloons",category:"Puzzle",emoji:"🎈",desc:"Pop balloons with clever shots and angles.",url:"https://bfc-games.github.io/thorns-and-balloons/",tag:"Casual",cover:"linear-gradient(135deg,#49305a,#1a1a2a)"},
- {name:"Cookie Clicker",category:"Arcade",emoji:"🍪",desc:"Click, bake, upgrade, and build a cookie empire.",url:"https://bfc-games.github.io/Cookie-Clicker/",tag:"Idle",cover:"linear-gradient(135deg,#60402d,#211a1a)"},
  {name:"Crazy Cattle 3D",category:"Action",emoji:"🐑",desc:"Chaotic physics-based cattle mayhem.",url:"https://bfc-games.github.io/crazycattle3d/",tag:"Popular",cover:"linear-gradient(135deg,#435c3d,#17231d)"},
  {name:"Learn to Fly",category:"Arcade",emoji:"🐧",desc:"Build, launch, and fly farther every time.",url:"https://bfc-games.github.io/learn-to-fly/",tag:"Classic",cover:"linear-gradient(135deg,#365777,#172235)"},
  {name:"Top Speed Racing 3D",category:"Racing",emoji:"🏎️",desc:"Hit the road in a 3D driving playground.",url:"https://bfc-games.github.io/top-speed-racing-3d/",tag:"3D",cover:"linear-gradient(135deg,#4e3039,#1a1b2a)"},
  {name:"Sketchbook",category:"Puzzle",emoji:"✏️",desc:"Play around in a 3D physics playground.",url:"https://bfc-games.github.io/Sketchbook/",tag:"Creative",cover:"linear-gradient(135deg,#384d62,#1a1d2a)"},
  {name:"Slow Roads",category:"Racing",emoji:"🌄",desc:"Take a relaxing drive through endless scenery.",url:"https://bfc-games.github.io/Slowroads/",tag:"Relaxing",cover:"linear-gradient(135deg,#42616b,#1c2630)"},
  {name:"Stickman Hook",category:"Action",emoji:"🪝",desc:"Swing through levels with perfect timing.",url:"https://bfc-games.github.io/Stickman-Hook/",tag:"Skill",cover:"linear-gradient(135deg,#563b68,#1b1b2a)"},
- {name:"Soundboard",category:"Arcade",emoji:"🔊",desc:"A collection of sounds ready to play.",url:"https://bfc-games.github.io/soundboard/",tag:"Sounds",cover:"linear-gradient(135deg,#3d4d69,#171b2a)"},
  {name:"Bloxorz",category:"Puzzle",emoji:"🧊",desc:"Roll the block into the goal without falling.",url:"https://bfc-games.github.io/Bloxorz/",tag:"Brain teaser",cover:"linear-gradient(135deg,#31536a,#151d2b)"},
  {name:"Ultimate OffRoad",category:"Racing",emoji:"🚜",desc:"Take on rough terrain and off-road routes.",url:"https://bfc-games.github.io/UltimateOffRoad/",tag:"Off-road",cover:"linear-gradient(135deg,#55452e,#1e1c1a)"},
  {name:"Electron Dash",category:"Arcade",emoji:"⚡",desc:"Dash through a glowing futuristic tunnel.",url:"https://bfc-games.github.io/ElectronDash/",tag:"Neon",cover:"linear-gradient(135deg,#3d3470,#17172b)"},
@@ -28,13 +26,11 @@ const GAMES = [
  {name:"Rolling Ball 3D",category:"Arcade",emoji:"🔵",desc:"Guide a rolling ball through 3D tracks.",url:"https://bfc-games.github.io/RollingBall3D/",tag:"3D",cover:"linear-gradient(135deg,#344b76,#171b2a)"},
  {name:"Bottle Flip 3D",category:"Arcade",emoji:"🍾",desc:"Flip the bottle and land it just right.",url:"https://bfc-games.github.io/BottleFlip3D/",tag:"Skill",cover:"linear-gradient(135deg,#3c5b5a,#171f26)"},
  {name:"Snow Rider 3D",category:"Racing",emoji:"🛷",desc:"Ride downhill and dodge everything in your way.",url:"https://bfc-games.github.io/snowrider3D/",tag:"Winter",cover:"linear-gradient(135deg,#3d5c78,#17202c)"},
- {name:"Cookie Clicker Unblocked",category:"Arcade",emoji:"🍪",desc:"Another sweet cookie-clicking adventure.",url:"https://bfc-games.github.io/CookieClickerUnblocked/",tag:"Idle",cover:"linear-gradient(135deg,#60402d,#211a1a)"},
  {name:"Masked Forces Unlimited",category:"Action",emoji:"🎯",desc:"Fast-paced first-person action.",url:"https://bfc-games.github.io/maskedforcesunlimited/",tag:"Shooter",cover:"linear-gradient(135deg,#43504d,#171d21)"},
  {name:"Drift Hunters",category:"Racing",emoji:"🏁",desc:"Tune your car and slide through the corners.",url:"https://bfc-games.github.io/Drift-Hunters/",tag:"Drifting",cover:"linear-gradient(135deg,#5a3442,#1b1924)"},
  {name:"Basketball Stars",category:"Sports",emoji:"🏀",desc:"Go head-to-head on the basketball court.",url:"https://htmlxm.github.io/h/basketball-stars/",tag:"External pick",external:true,cover:"linear-gradient(135deg,#70452a,#241a1a)"},
  {name:"Class 441",category:"Arcade",emoji:"🎮",desc:"A bonus game from around the web.",url:"https://empinedu25.github.io/g5/class-441/",tag:"External pick",external:true},
  {name:"BlackJack",category:"Puzzle",emoji:"🃏",desc:"Test your luck and number sense at the table.",url:"https://funschoolmath.github.io/BlackJack/",tag:"Cards",external:true},
- {name:"Top Speed Racing 3D",category:"Racing",emoji:"🏎️",desc:"An alternate place to play Top Speed Racing.",url:"https://abinbins.github.io/a/top-speed-racing-3d/",tag:"External pick",external:true},
  {name:"PlayUFB",category:"Arcade",emoji:"🎲",desc:"Browse another collection of online games.",url:"https://playufb.com/",tag:"Game hub",external:true},
  {name:"Cluster Rush",category:"Action",emoji:"🚚",desc:"Leap between moving trucks and keep your balance.",url:"https://htmlxm.github.io/h8/cluster-rush/",tag:"Skill",external:true},
  {name:"Crossy Road",category:"Arcade",emoji:"🐔",desc:"Cross roads, rivers, and more without getting caught.",url:"https://lnahtml.github.io/a/crossy-road/",tag:"Classic",external:true},
@@ -90,7 +86,7 @@ function playSound(kind="tap"){
    const now=ctx.currentTime;
    osc.type="sine";osc.frequency.setValueAtTime(kind==="success"?760:kind==="open"?520:430,now);
    osc.frequency.exponentialRampToValueAtTime(kind==="success"?980:kind==="open"?680:350,now+.075);
-   gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.035,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+.13);
+   gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.085,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+.17);
    osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+.14);
   };
   if(ctx.state==="suspended")ctx.resume().then(tone).catch(()=>{});else tone();
@@ -139,7 +135,7 @@ function getGames(){
 }
 function gameCard(g,i){
  const saved=state.favorites.has(g.url);
- return '<article class="game-card" style="animation-delay:'+Math.min(i%12,8)*25+'ms"><div class="game-art" style="--cover:'+(g.cover||"linear-gradient(135deg,#34445c,#171b2a)")+'"><span class="game-category">'+g.category.toUpperCase()+'</span><span class="game-emoji">'+g.emoji+'</span><button class="favorite-btn '+(saved?"saved":"")+'" data-favorite="'+encodeURIComponent(g.url)+'" aria-label="'+(saved?"Remove from":"Add to")+' favorites">'+(saved?"♥":"♡")+'</button></div><div class="game-details"><h3 title="'+g.name+'">'+g.name+'</h3><p>'+g.desc+'</p><div class="game-card-bottom"><span class="game-tag">'+(g.external?"↗ EXTERNAL":"✦ BFC LIBRARY")+' · '+g.tag+'</span><a class="play-link" href="'+g.url+'" target="_blank" rel="noopener noreferrer" data-play="'+encodeURIComponent(g.url)+'">PLAY ↗</a></div></div></article>';
+ return '<article class="game-card" style="animation-delay:'+Math.min(i%12,8)*25+'ms"><div class="game-art" style="--cover:'+(g.cover||"linear-gradient(135deg,#34445c,#171b2a)")+'"><span class="game-category">'+g.category.toUpperCase()+'</span><span class="game-emoji">'+g.emoji+'</span><button class="favorite-btn '+(saved?"saved":"")+'" data-favorite="'+encodeURIComponent(g.url)+'" aria-label="'+(saved?"Remove from":"Add to")+' favorites">'+(saved?"♥":"♡")+'</button></div><div class="game-details"><h3 title="'+g.name+'">'+g.name+'</h3><p>'+g.desc+'</p><div class="game-card-bottom"><span class="game-tag">'+(g.external?"↗ EXTERNAL":"✦ BFC LIBRARY")+' · '+g.tag+'</span><a class="play-link" href="'+g.url+'" target="_blank" rel="noopener noreferrer" data-play="'+encodeURIComponent(g.url)+'">PLAY ↗</a></div>'+(state.view==="recent"?'<button class="remove-recent-btn" data-remove-recent="'+encodeURIComponent(g.url)+'" type="button">Remove from recently played <span>×</span></button>':'')+'</div></article>';
 }
 function featuredCard(g){
  return '<a class="featured-card" href="'+g.url+'" target="_blank" rel="noopener noreferrer" data-play="'+encodeURIComponent(g.url)+'" style="--cover:'+(g.cover||"linear-gradient(135deg,#29234c,#111827)")+'"><span class="feature-art">'+g.emoji+'</span><div class="feature-info"><small>✦ FEATURED · '+g.category.toUpperCase()+'</small><strong>'+g.name+'</strong><span>'+g.desc+'</span></div><span class="feature-play">↗</span></a>';
@@ -160,6 +156,7 @@ function render(){
  if($("#libraryEyebrow"))$("#libraryEyebrow").textContent=state.view==="favorites"?"YOUR PERSONAL COLLECTION":state.view==="recent"?"PICK UP WHERE YOU LEFT OFF":state.view==="trending"?"WHAT PLAYERS ARE CLICKING":"THE FULL COLLECTION";
  if($("#breadcrumbCurrent"))$("#breadcrumbCurrent").textContent=state.view==="category"?state.category:({home:"Discover",all:"All games",trending:"Trending",favorites:"Favorites",recent:"Recently played"}[state.view]||"Discover");
  if($("#favoriteSettingCount"))$("#favoriteSettingCount").textContent=state.favorites.size+" games saved";
+ if($("#clearRecentList"))$("#clearRecentList").classList.toggle("hidden",state.view!=="recent"||state.recent.length===0);
  $("#featuredSection")?.classList.toggle("hidden",state.view!=="home"||!!state.query||state.category!=="All");
  $("#hero")?.classList.toggle("hidden",state.view!=="home"||!!state.query);
  $$(".nav-item[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===state.view));
@@ -182,6 +179,7 @@ function openGame(url){
  const g=GAMES.find(x=>x.url===url);if(!g)return;
  state.recent=[url,...state.recent.filter(x=>x!==url)].slice(0,20);persist();
 }
+function removeRecent(url){state.recent=state.recent.filter(item=>item!==url);persist();render();toast("Removed from recently played");}
 function toggleFavorite(url){
  if(state.favorites.has(url)){state.favorites.delete(url);toast("Removed from favorites");}
  else{state.favorites.add(url);toast("Added to favorites ♥");}
@@ -299,6 +297,7 @@ function init(){
  $$(".nav-item[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
  $$(".quick-chip").forEach(b=>b.addEventListener("click",()=>setCategory(b.dataset.category)));
  document.addEventListener("click",e=>{
+  const remove=e.target.closest("[data-remove-recent]");if(remove){e.preventDefault();e.stopPropagation();removeRecent(decodeURIComponent(remove.dataset.removeRecent));return;}
   const fav=e.target.closest("[data-favorite]");if(fav){e.preventDefault();e.stopPropagation();toggleFavorite(decodeURIComponent(fav.dataset.favorite));return;}
   const play=e.target.closest("[data-play]");if(play)openGame(decodeURIComponent(play.dataset.play));
   const view=e.target.closest("[data-view]:not(.nav-item)");if(view)setView(view.dataset.view);
@@ -324,6 +323,7 @@ function init(){
  $$("[data-theme]").forEach(b=>b.addEventListener("click",()=>{state.settings.theme=b.dataset.theme;persist();applySettings();}));
  $$("[data-accent]").forEach(b=>b.addEventListener("click",()=>{state.settings.accent=b.dataset.accent;state.settings.particleColor=b.dataset.accent;persist();applySettings();}));
  $("#clearFavorites")?.addEventListener("click",()=>{state.favorites.clear();persist();render();toast("Favorites cleared");});
+ $("#clearRecentList")?.addEventListener("click",()=>{state.recent=[];persist();render();toast("Recently played cleared");});
  $("#clearFilters")?.addEventListener("click",()=>{state.query="";$("#searchInput").value="";state.category="All";setView("all");});
  $("#mobileMenu")?.addEventListener("click",()=>$("#sidebar")?.classList.toggle("open"));
  document.addEventListener("keydown",e=>{
@@ -342,7 +342,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
    particle speed/count/color controls, animated linked particles, reduce motion,
    interface sound effects, sound test, saved preferences, profile username,
    profanity screening, profile bio, avatar initials/custom avatar, avatar color,
-   avatar frame style, persistent profile, clear favorites, clear history,
+   avatar frame style, persistent profile, clear favorites, remove individual recent games, clear recent history,
    empty-state recovery, toast alerts, game count, category counts, smooth scroll,
    external-link safety, responsive card animations, focus-visible controls,
    search result count, local profile sync, accessible modal labels, random game
