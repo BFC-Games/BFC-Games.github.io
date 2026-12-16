@@ -46,3 +46,15 @@
 @media(max-width:900px){.top-submit{padding:10px;font-size:10px}.profile-open{padding:10px}}
 @media(max-width:650px){.topbar{padding:0 16px}.top-submit{font-size:0;gap:0;padding:11px}.top-submit:first-letter{font-size:15px}.profile-open{font-size:10px}.search-box{width:min(42vw,210px)}.sidebar{height:100dvh;max-height:100dvh;overflow-y:auto}.sidebar-bottom{margin-top:24px}}
 @media(max-width:420px){.breadcrumb{display:none}.top-actions{margin-left:auto}.search-box{width:42vw}.top-submit{display:none}}
+
+
+/* Cleaner BFC identity + recent-play controls */
+.brand-mark{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:linear-gradient(145deg,rgba(var(--accent-rgb),.2),rgba(var(--accent-rgb),.07));border:1px solid rgba(var(--accent-rgb),.32);box-shadow:0 5px 18px rgba(var(--accent-rgb),.12);transform:none}
+.brand-mark i{display:none}.brand-monogram{font:700 17px 'Space Grotesk';letter-spacing:-.09em;color:var(--accent);line-height:1}
+.brand{gap:10px;letter-spacing:.045em}.footer-brand .brand-mark{width:25px;height:25px;border-radius:8px}.footer-brand .brand-monogram{font-size:14px}
+.clear-recent-list{white-space:nowrap;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:rgba(var(--accent-rgb),.08);color:var(--accent);font-size:10px;font-weight:800}
+.clear-recent-list:hover{background:rgba(var(--accent-rgb),.16)}
+.remove-recent-btn{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:9px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.025);color:var(--muted);font-size:9px;text-align:left;cursor:pointer;transition:.2s}
+.remove-recent-btn span{font-size:15px;line-height:10px;color:var(--accent)}
+.remove-recent-btn:hover{border-color:rgba(var(--accent-rgb),.4);color:var(--text);background:rgba(var(--accent-rgb),.08)}
+@media(max-width:650px){.library-heading{gap:10px}.clear-recent-list{align-self:flex-start}}
