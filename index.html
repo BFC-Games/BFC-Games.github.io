@@ -1,64 +1,69 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>BFC Portfolio</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="BFC Games — discover and play your next favorite browser game.">
+  <title>BFC Games — Play Something Good</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<canvas id="bg"></canvas>
-
-<header>
-  <h1 class="glow">BFC Portfolio</h1>
-  <p class="subtitle">Interactive JavaScript Projects & Experiments</p>
-  <a href="#projects" class="btn">View Projects ↓</a>
-</header>
-
-<section class="about">
-  <h2>About</h2>
-  <p>
-    This portfolio showcases interactive projects built while learning and experimenting
-    with JavaScript, HTML, and CSS. Each project focuses on different concepts such as
-    input handling, timing systems, rendering, and state management.
-  </p>
-</section>
-
-<section id="projects">
-  <h2>Projects</h2>
-
-  <div class="grid">
-    <a href="projects/click.html" class="card">
-      <h3>Click Speed</h3>
-      <p>Measures input speed and consistency.</p>
-    </a>
-
-    <a href="projects/reaction.html" class="card">
-      <h3>Reaction Timer</h3>
-      <p>Tests real-time reflex accuracy.</p>
-    </a>
-
-    <a href="projects/color.html" class="card">
-      <h3>Color Match</h3>
-      <p>Logic-based decision making.</p>
-    </a>
-
-    <a href="projects/dodge.html" class="card">
-      <h3>Dodge Engine</h3>
-      <p>Collision detection + movement.</p>
-    </a>
-
-    <a href="projects/counter.html" class="card">
-      <h3>Smart Counter</h3>
-      <p>Persistent data with local storage.</p>
-    </a>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="BFC Games home"><span class="brand-mark"><i></i><i></i><i></i></span><span>BFC<span class="brand-light"> GAMES</span></span></a>
+      <div class="side-label">DISCOVER</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span> Home</button>
+        <button class="nav-item" data-view="all"><span class="nav-icon">▦</span> All games <span class="nav-count" id="totalCount">—</span></button>
+        <button class="nav-item" data-view="trending"><span class="nav-icon">↗</span> Trending</button>
+        <button class="nav-item" data-view="favorites"><span class="nav-icon">♡</span> Favorites</button>
+        <button class="nav-item" data-view="recent"><span class="nav-icon">◷</span> Recently played</button>
+      </nav>
+      <div class="side-label category-label">CATEGORIES</div>
+      <nav class="side-nav category-nav" id="categoryNav"></nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-promo"><div class="promo-spark">✦</div><strong>Game night?</strong><p>Your next favorite is one click away.</p><button id="surpriseBtn">Surprise me <span>↗</span></button></div>
+        <button class="nav-item settings-link" id="settingsBtn"><span class="nav-icon">⚙</span> Settings</button>
+        <div class="profile-mini"><div class="avatar">B</div><div><strong>BFC Player</strong><small>Ready to play</small></div><span class="online-dot"></span></div>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>Library</span><b>/</b><strong id="breadcrumbCurrent">Discover</strong></div>
+        <div class="top-actions">
+          <label class="search-box" for="searchInput"><span>⌕</span><input id="searchInput" type="search" placeholder="Search games..." autocomplete="off"><kbd>⌘ K</kbd></label>
+          <button class="icon-button settings-top" id="topSettings" aria-label="Settings">⚙</button>
+        </div>
+      </header>
+      <div class="content-wrap">
+        <section class="hero" id="hero">
+          <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> THE BFC ARCADE IS OPEN</div>
+            <h1>Less scrolling.<br><span>More playing.</span></h1>
+            <p>A whole world of games, all in one place. Find your next obsession and jump straight in.</p>
+            <div class="hero-actions"><button class="primary-btn" id="exploreBtn">Explore games <span>↗</span></button><button class="text-btn" id="randomBtn">✦ Pick for me</button></div>
+            <div class="hero-stats"><div><strong id="heroGameCount">—</strong><span>GAMES TO PLAY</span></div><div class="stat-divider"></div><div><strong>∞</strong><span>GOOD TIMES</span></div></div>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div><div class="hero-glow"></div><div class="hero-cube">B<span>FC</span></div><div class="float-chip chip-one">✦ ARCADE</div><div class="float-chip chip-two">▶ PLAY NOW</div><div class="float-chip chip-three">01 / ∞</div></div>
+          <div class="hero-index">01 <span>—</span> 04</div>
+        </section>
+        <section class="quick-row" aria-label="Quick categories"><button class="quick-chip active" data-category="All">✦ <span>All games</span></button><button class="quick-chip" data-category="Racing">⌁ <span>Racing</span></button><button class="quick-chip" data-category="Action">⚡ <span>Action</span></button><button class="quick-chip" data-category="Sports">◉ <span>Sports</span></button><button class="quick-chip" data-category="Arcade">▣ <span>Arcade</span></button><button class="quick-chip" data-category="Horror">☾ <span>Horror</span></button><button class="quick-chip" data-category="Puzzle">◇ <span>Puzzle</span></button></section>
+        <section class="section-block" id="featuredSection"><div class="section-heading"><div><div class="eyebrow muted">HAND-PICKED FOR YOU</div><h2>Featured <span>games</span></h2></div><button class="see-all" data-view="all">View all games <span>→</span></button></div><div class="featured-grid" id="featuredGrid"></div></section>
+        <section class="section-block library-section" id="librarySection"><div class="section-heading library-heading"><div><div class="eyebrow muted" id="libraryEyebrow">THE FULL COLLECTION</div><h2 id="libraryTitle">Explore <span>all games</span></h2><p id="resultCount">Find something worth your time.</p></div><div class="view-controls"><select id="sortSelect" aria-label="Sort games"><option value="popular">Most popular</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select><button class="view-btn active" id="gridView" aria-label="Grid view">▦</button><button class="view-btn" id="listView" aria-label="List view">☰</button></div></div><div class="game-grid" id="gameGrid"></div><div class="empty-state hidden" id="emptyState"><div>⌕</div><h3>No games found</h3><p>Try another search or category.</p><button class="primary-btn" id="clearFilters">Clear filters</button></div></section>
+        <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark"><i></i><i></i><i></i></span><span>BFC<span class="brand-light"> GAMES</span></span></a><span>Made for the love of the game.</span><span>© 2026 BFC Games</span></footer>
+      </div>
+    </main>
   </div>
-</section>
-
-<footer>
-  <p>© 2026 BFC Portfolio</p>
-</footer>
-
-<script src="main.js"></script>
-</body>
-</html>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="settingsModal" aria-hidden="true"><section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="modal-head"><div><div class="eyebrow muted">MAKE IT YOURS</div><h2 id="settingsTitle">Settings</h2></div><button class="icon-button close-modal" id="closeSettings" aria-label="Close settings">×</button></div>
+    <div class="setting-group"><h3>Appearance</h3><div class="setting-row"><div><strong>Theme</strong><small>Choose your preferred look.</small></div><div class="segmented"><button class="selected" data-theme="dark">Dark</button><button data-theme="light">Light</button><button data-theme="system">System</button></div></div>
+    <div class="setting-row"><div><strong>Accent color</strong><small>Give your arcade a signature color.</small></div><div class="swatches"><button class="swatch selected" data-accent="#a78bfa" style="--swatch:#a78bfa" aria-label="Purple"></button><button class="swatch" data-accent="#55d6be" style="--swatch:#55d6be" aria-label="Mint"></button><button class="swatch" data-accent="#60a5fa" style="--swatch:#60a5fa" aria-label="Blue"></button><button class="swatch" data-accent="#fb923c" style="--swatch:#fb923c" aria-label="Orange"></button><button class="swatch" data-accent="#fb7185" style="--swatch:#fb7185" aria-label="Pink"></button></div></div></div>
+    <div class="setting-group"><h3>Experience</h3><div class="setting-row"><div><strong>Interface sounds</strong><small>Subtle sounds for clicks and actions.</small></div><label class="switch"><input type="checkbox" id="soundToggle"><span></span></label></div><div class="setting-row"><div><strong>Reduce motion</strong><small>Turn down interface animations.</small></div><label class="switch"><input type="checkbox" id="motionToggle"><span></span></label></div></div>
+    <div class="setting-group"><h3>Your library</h3><div class="setting-row"><div><strong>Saved favorites</strong><small id="favoriteSettingCount">0 games saved</small></div><button class="subtle-btn" id="clearFavorites">Clear favorites</button></div></div>
+    <div class="modal-foot">Your preferences are saved automatically on this device.</div>
+  </section></div>
+  <script src="main.js"></script>
+</body></html>
