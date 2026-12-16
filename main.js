@@ -93,3 +93,126 @@ $("#clearFilters").addEventListener("click",()=>{state.query="";$("#searchInput"
 $("#mobileMenu").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
 $("#topSettings").addEventListener("click",openSettings);
 applySettings();render();
+
+/* BFC polish update: robust audio, configurable ambient particles and utility controls. */
+state.settings={theme:"dark",accent:"#a78bfa",sound:false,motion:false,particles:true,particleSpeed:0.55,particleCount:76,particleColor:"#a78bfa",siteColor:"#090b12",...state.settings};
+let bfcAudioContext=null;
+function playSound(){
+ if(!state.settings.sound)return;
+ try{
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return;
+  if(!bfcAudioContext)bfcAudioContext=new AudioContextClass();
+  const ctx=bfcAudioContext;
+  const run=()=>{
+   const osc=ctx.createOscillator(),gain=ctx.createGain();
+   osc.type="sine";osc.frequency.setValueAtTime(620,ctx.currentTime);
+   osc.frequency.exponentialRampToValueAtTime(430,ctx.currentTime+.075);
+   gain.gain.setValueAtTime(.0001,ctx.currentTime);
+   gain.gain.exponentialRampToValueAtTime(.045,ctx.currentTime+.012);
+   gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.12);
+   osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.13);
+  };
+  if(ctx.state==="suspended")ctx.resume().then(run).catch(()=>{});else run();
+ }catch(error){console.warn("BFC audio unavailable",error)}
+}
+function applySettings(){
+ const s=state.settings;
+ document.body.classList.toggle("light-theme",s.theme==="light"||(s.theme==="system"&&matchMedia("(prefers-color-scheme: light)").matches));
+ document.body.classList.toggle("reduce-motion",s.motion);
+ document.documentElement.style.setProperty("--accent",s.accent);
+ const rgb=s.accent.match(/[a-f\d]{2}/gi).map(x=>parseInt(x,16));
+ document.documentElement.style.setProperty("--accent-rgb",rgb.join(","));
+ document.body.style.backgroundColor=s.siteColor;
+ $$("[data-theme]").forEach(b=>b.classList.toggle("selected",b.dataset.theme===s.theme));
+ $$("[data-accent]").forEach(b=>b.classList.toggle("selected",b.dataset.accent===s.accent));
+ $("#soundToggle").checked=s.sound;$("#motionToggle").checked=s.motion;
+ const set=(id,value)=>{const el=$(id);if(el)el.value=value};
+ set("#particleToggle",s.particles?"on":"off");set("#particleSpeed",s.particleSpeed);set("#particleCount",s.particleCount);
+ set("#particleColor",s.particleColor);set("#siteColor",s.siteColor);
+ const speedOut=$("#particleSpeedValue"),countOut=$("#particleCountValue");
+ if(speedOut)speedOut.textContent=Number(s.particleSpeed).toFixed(2)+"×";
+ if(countOut)countOut.textContent=s.particleCount;
+ if(typeof drawParticles==="function")drawParticles();
+}
+function persist(){localStorage.setItem("bfc-favorites",JSON.stringify([...state.favorites]));localStorage.setItem("bfc-recent",JSON.stringify(state.recent));localStorage.setItem("bfc-settings",JSON.stringify(state.settings))}
+function openSettings(){
+ $("#settingsModal").classList.add("open");$("#settingsModal").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+ const modal=$("#settingsModal .settings-modal");if(modal)modal.scrollTop=0;
+}
+function closeSettings(){$("#settingsModal").classList.remove("open");$("#settingsModal").setAttribute("aria-hidden","true");document.body.style.overflow="";playSound()}
+function setSetting(key,value){state.settings[key]=value;persist();applySettings()}
+function installExtraSettings(){
+ const groups=$$("#settingsModal .setting-group");
+ if(!groups.length||$("#particleSettings"))return;
+ const group=document.createElement("div");group.className="setting-group";group.id="particleSettings";
+ group.innerHTML=`<h3>Particles & colors</h3>
+ <div class="particle-toggle"><strong>Animated background particles</strong><label class="switch"><input type="checkbox" id="particleToggle"><span></span></label></div>
+ <div class="particle-settings">
+  <div class="particle-control"><label for="particleSpeed">Particle speed</label><output id="particleSpeedValue">0.55×</output><input id="particleSpeed" type="range" min="0" max="2" step=".05" value="0.55"></div>
+  <div class="particle-control"><label for="particleCount">Particle amount</label><output id="particleCountValue">76</output><input id="particleCount" type="range" min="20" max="160" step="4" value="76"></div>
+  <label class="color-control"><span>Particle color</span><input type="color" id="particleColor" value="#a78bfa"></label>
+  <label class="color-control"><span>Site background color</span><input type="color" id="siteColor" value="#090b12"></label>
+ </div>
+ <div class="modal-foot">Changes preview instantly and are saved on this device.</div>`;
+ const libraryGroup=groups[groups.length-1];libraryGroup.parentNode.insertBefore(group,libraryGroup);
+ const soundRow=$("#soundToggle")?.closest(".setting-row");
+ if(soundRow&&!$("#testSound")){const btn=document.createElement("button");btn.id="testSound";btn.className="subtle-btn";btn.textContent="Test sound";soundRow.append(btn)}
+ const library=groups[groups.length-1];
+ if(library&&!$("#clearRecent")){const row=document.createElement("div");row.className="setting-row";row.innerHTML='<div><strong>Recently played</strong><small>Clear your play history on this device.</small></div><button class="subtle-btn" id="clearRecent">Clear history</button>';library.append(row)}
+ $("#particleToggle").addEventListener("change",e=>setSetting("particles",e.target.checked));
+ $("#particleSpeed").addEventListener("input",e=>{state.settings.particleSpeed=Number(e.target.value);$("#particleSpeedValue").textContent=state.settings.particleSpeed.toFixed(2)+"×";persist()});
+ $("#particleCount").addEventListener("input",e=>{state.settings.particleCount=Number(e.target.value);$("#particleCountValue").textContent=state.settings.particleCount;persist();drawParticles()});
+ $("#particleColor").addEventListener("input",e=>setSetting("particleColor",e.target.value));
+ $("#siteColor").addEventListener("input",e=>setSetting("siteColor",e.target.value));
+ $("#testSound")?.addEventListener("click",()=>{if(!state.settings.sound){toast("Turn on interface sounds first");return}playSound();toast("Sound test played")});
+ $("#clearRecent")?.addEventListener("click",()=>{state.recent=[];persist();render();toast("Play history cleared")});
+}
+let particleCanvas,particleCtx,particleItems=[],particleFrame=0,particleWidth=0,particleHeight=0;
+function resizeParticles(){
+ if(!particleCanvas)return;
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ particleWidth=window.innerWidth;particleHeight=window.innerHeight;
+ particleCanvas.width=Math.round(particleWidth*dpr);particleCanvas.height=Math.round(particleHeight*dpr);
+ particleCanvas.style.width=particleWidth+"px";particleCanvas.style.height=particleHeight+"px";
+ particleCtx.setTransform(dpr,0,0,dpr,0,0);seedParticles();
+}
+function seedParticles(){
+ if(!particleCtx)return;
+ const count=state.settings.particleCount||76;
+ particleItems=Array.from({length:count},()=>({x:Math.random()*particleWidth,y:Math.random()*particleHeight,vx:(Math.random()-.5),vy:(Math.random()-.5),r:.7+Math.random()*1.5}));
+}
+function drawParticles(){
+ if(!particleCtx)return;
+ const ctx=particleCtx;ctx.clearRect(0,0,particleWidth,particleHeight);
+ if(!state.settings.particles)return;
+ const speed=Number(state.settings.particleSpeed)||0;
+ const color=state.settings.particleColor||state.settings.accent;
+ const rgb=color.match(/[a-f\d]{2}/gi).map(x=>parseInt(x,16)).join(",");
+ for(let i=0;i<particleItems.length;i++){
+  const p=particleItems[i];p.x+=p.vx*speed;p.y+=p.vy*speed;
+  if(p.x<0)p.x=particleWidth;if(p.x>particleWidth)p.x=0;
+  if(p.y<0)p.y=particleHeight;if(p.y>particleHeight)p.y=0;
+  ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle="rgba("+rgb+",.72)";ctx.fill();
+  for(let j=i+1;j<particleItems.length;j++){
+   const q=particleItems[j],dx=p.x-q.x,dy=p.y-q.y,dist=Math.hypot(dx,dy);
+   if(dist<105){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle="rgba("+rgb+","+(1-dist/105)*.12+")";ctx.lineWidth=.7;ctx.stroke()}
+  }
+ }
+}
+function particleLoop(){drawParticles();particleFrame=requestAnimationFrame(particleLoop)}
+function initParticles(){
+ particleCanvas=document.createElement("canvas");particleCanvas.id="particleCanvas";particleCanvas.setAttribute("aria-hidden","true");
+ document.body.prepend(particleCanvas);particleCtx=particleCanvas.getContext("2d",{alpha:true});
+ resizeParticles();window.addEventListener("resize",resizeParticles,{passive:true});
+ if(!particleFrame)particleLoop();
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(particleFrame);particleFrame=0}else if(!particleFrame)particleLoop()});
+}
+function attachPolishControls(){
+ installExtraSettings();initParticles();applySettings();
+ const soundToggle=$("#soundToggle");
+ soundToggle.addEventListener("change",e=>{state.settings.sound=e.target.checked;persist();if(e.target.checked){playSound();toast("Interface sounds enabled")}});
+ document.addEventListener("click",e=>{if(e.target.closest("button")&&!e.target.closest("#soundToggle"))playSound()},{capture:true});
+ document.addEventListener("keydown",e=>{if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();$("#searchInput").focus()}});
+}
+attachPolishControls();
