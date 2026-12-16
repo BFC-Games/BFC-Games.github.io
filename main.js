@@ -216,3 +216,20 @@ function attachPolishControls(){
  document.addEventListener("keydown",e=>{if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();$("#searchInput").focus()}});
 }
 attachPolishControls();
+
+/* Final control wiring: one sound-toggle handler and live particle density. */
+const soundControl=$("#soundToggle");
+if(soundControl){
+ const cleanControl=soundControl.cloneNode(true);
+ soundControl.replaceWith(cleanControl);
+ cleanControl.addEventListener("change",e=>{
+  state.settings.sound=e.target.checked;persist();
+  if(e.target.checked){playSound();toast("Interface sounds enabled")}
+  else toast("Interface sounds muted");
+ });
+}
+$("#particleCount").addEventListener("input",e=>{
+ state.settings.particleCount=Number(e.target.value);
+ $("#particleCountValue").textContent=state.settings.particleCount;
+ persist();seedParticles();drawParticles();
+});
