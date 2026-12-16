@@ -29,21 +29,21 @@ const GAMES = [
  {name:"Masked Forces Unlimited",category:"Action",emoji:"🎯",desc:"Fast-paced first-person action.",url:"https://bfc-games.github.io/maskedforcesunlimited/",tag:"Shooter",cover:"linear-gradient(135deg,#43504d,#171d21)"},
  {name:"Drift Hunters",category:"Racing",emoji:"🏁",desc:"Tune your car and slide through the corners.",url:"https://bfc-games.github.io/Drift-Hunters/",tag:"Drifting",cover:"linear-gradient(135deg,#5a3442,#1b1924)"},
  {name:"Basketball Stars",category:"Sports",emoji:"🏀",desc:"Go head-to-head on the basketball court.",url:"https://htmlxm.github.io/h/basketball-stars/",tag:"External pick",external:true,cover:"linear-gradient(135deg,#70452a,#241a1a)"},
- {name:"Class 441",category:"Arcade",emoji:"🎮",desc:"A bonus game from around the web.",url:"https://empinedu25.github.io/g5/class-441/",tag:"External pick",external:true},
+ {name:"BitLife",category:"Simulation",emoji:"🧬",desc:"A life simulation game where you shape a character’s story.",url:"https://empinedu25.github.io/g5/class-441/",tag:"Life sim",external:true},
  {name:"BlackJack",category:"Puzzle",emoji:"🃏",desc:"Test your luck and number sense at the table.",url:"https://funschoolmath.github.io/BlackJack/",tag:"Cards",external:true},
  {name:"PlayUFB",category:"Arcade",emoji:"🎲",desc:"Browse another collection of online games.",url:"https://playufb.com/",tag:"Game hub",external:true},
  {name:"Cluster Rush",category:"Action",emoji:"🚚",desc:"Leap between moving trucks and keep your balance.",url:"https://htmlxm.github.io/h8/cluster-rush/",tag:"Skill",external:true},
  {name:"Crossy Road",category:"Arcade",emoji:"🐔",desc:"Cross roads, rivers, and more without getting caught.",url:"https://lnahtml.github.io/a/crossy-road/",tag:"Classic",external:true},
  {name:"Drive Mad",category:"Racing",emoji:"🚙",desc:"Take on tricky driving levels in this alternate link.",url:"https://anonymousbirb5100.github.io/drive-mad/",tag:"Physics",external:true},
- {name:"Class 414",category:"Arcade",emoji:"🎮",desc:"A bonus game from around the web.",url:"https://empinedu25.github.io/g72/class-414/",tag:"External pick",external:true},
+ {name:"Monster Tracks",category:"Racing",emoji:"🚙",desc:"Drive a monster truck over hills, ramps, and rough terrain.",url:"https://empinedu25.github.io/g72/class-414/",tag:"Monster truck",external:true},
  {name:"Polytrack",category:"Racing",emoji:"🏎️",desc:"Race through sleek low-poly tracks.",url:"https://polytrack-online.github.io/file/",tag:"Time trial",external:true},
  {name:"Retro Bowl",category:"Sports",emoji:"🏈",desc:"Build a team and lead them to football glory.",url:"https://funschoolmath.github.io/retrobowl/",tag:"Sports",external:true},
  {name:"Snake.io",category:"Arcade",emoji:"🐍",desc:"Grow your snake and outlast the competition.",url:"https://nintendoboi222.github.io/games/snake-io/",tag:"Multiplayer",external:true},
- {name:"Class 496",category:"Arcade",emoji:"🎮",desc:"A bonus game from around the web.",url:"https://empinedu25.github.io/g26/class-496/",tag:"External pick",external:true},
+ {name:"SUPERHOT",category:"Action",emoji:"⏱️",desc:"A first-person action game where time moves when you move.",url:"https://empinedu25.github.io/g26/class-496/",tag:"Time-bending",external:true},
  {name:"Tag",category:"Action",emoji:"🏃",desc:"A quick game of chase and movement.",url:"https://abinbins.github.io/a3/tag/",tag:"Skill",external:true},
  {name:"Temple Run 2",category:"Action",emoji:"🏃‍♂️",desc:"Run, dodge, and collect your way through the temple.",url:"https://funschoolmath.github.io/TempleRun2/",tag:"Runner",external:true},
  {name:"Toss the Turtle",category:"Arcade",emoji:"🐢",desc:"Launch into a silly distance challenge.",url:"https://1kh0.github.io/projects/tosstheturtle/index.html",tag:"Classic",external:true},
- {name:"Class 351",category:"Arcade",emoji:"🎮",desc:"A bonus game from around the web.",url:"https://labgstore311.github.io/g22/class-351/",tag:"External pick",external:true}
+ {name:"Zeepkist",category:"Racing",emoji:"🛞",desc:"Race downhill in wild soapbox courses.",url:"https://labgstore311.github.io/g22/class-351/",tag:"Soapbox racing",external:true}
 ];
 
 /* BFC Games — stable arcade app */
@@ -58,7 +58,7 @@ const state = {
  settings:{...defaults,...(read("bfc-settings",{})||{})},
  profile:{username:"BFC Player",bio:"Ready to play.",avatar:"B",color:"#a78bfa",frame:"glow",...(read("bfc-profile",{})||{})}
 };
-const categories=[["Racing","⌁"],["Action","⚡"],["Sports","◉"],["Arcade","▣"],["Horror","☾"],["Puzzle","◇"]];
+const categories=[["Racing","⌁"],["Action","⚡"],["Sports","◉"],["Arcade","▣"],["Horror","☾"],["Puzzle","◇"],["Simulation","◎"]];
 const featuredNames=["Slope","Drift Hunters","Crazy Cattle 3D"];
 const bannedWords=["fuck","shit","bitch","asshole","bastard","dick","pussy","cunt","nigger","faggot","retard","whore","slut","motherfucker"];
 let audioContext=null, particleCanvas=null, particleCtx=null, particles=[], particleRAF=0;
